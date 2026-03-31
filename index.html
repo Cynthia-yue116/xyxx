@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐悦莘 | 个人简历 - 教育与AI跨界实践者</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --secondary: #7c3aed;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --border: #334155;
+            --primary-light: #1e3a8a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            height: 64px;
+            background: rgba(var(--bg-card), 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 2rem;
+        }
+
+        .nav-brand { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; opacity: 0.8; transition: var(--transition); cursor: pointer; }
+        .nav-links a:hover { opacity: 1; color: var(--primary); }
+
+        .nav-actions { display: flex; gap: 1rem; align-items: center; }
+        .btn-icon {
+            background: var(--primary-light);
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Container */
+        .container { max-width: 900px; margin: 100px auto 60px; padding: 0 20px; }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .hero-avatar img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .hero-info h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .hero-tagline { color: var(--text-sub); font-size: 1.1rem; margin-bottom: 1rem; }
+        .badge-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Highlights */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .highlight-card:hover { transform: translateY(-5px); }
+        .highlight-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); display: block; }
+        .highlight-label { font-size: 0.9rem; color: var(--text-sub); }
+
+        /* Tabs Section */
+        .section-header { margin-bottom: 1.5rem; border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-sub);
+            position: relative;
+            transition: var(--transition);
+        }
+        .tab-btn.active { color: var(--primary); }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; width: 100%;
+            height: 2px; background: var(--primary);
+        }
+        .tab-pane { display: none; animation: slideUp 0.4s ease-out; }
+        .tab-pane.active { display: block; }
+
+        /* Card Styles */
+        .exp-item {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .exp-header { display: flex; justify-content: space-between; margin-bottom: 1rem; align-items: flex-start; }
+        .exp-title { font-weight: 700; font-size: 1.1rem; }
+        .exp-meta { color: var(--text-sub); font-size: 0.85rem; }
+        .exp-bullets { padding-left: 1.2rem; }
+        .exp-bullets li { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+        /* Skills Matrix */
+        .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .skill-group h4 { margin-bottom: 1rem; font-size: 1rem; color: var(--primary); }
+        .skill-bar-bg { background: var(--border); height: 8px; border-radius: 4px; margin-top: 4px; margin-bottom: 1rem; overflow: hidden;}
+        .skill-bar-fill { background: var(--primary); height: 100%; border-radius: 4px; transition: width 1s ease-in-out; }
+        .skill-info { display: flex; justify-content: space-between; font-size: 0.85rem; }
+
+        /* Contact Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed; bottom: 20px; right: 20px;
+            background: var(--primary); color: white;
+            padding: 10px; border-radius: 50%;
+            cursor: pointer; opacity: 0; transition: var(--transition);
+            border: none; box-shadow: var(--shadow);
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Print Styles */
+        @media print {
+            nav, .btn-icon, .back-to-top, .tabs-header { display: none !important; }
+            body { background: white; color: black; }
+            .container { margin-top: 0; }
+            .tab-pane { display: block !important; border: none; padding: 0; margin-bottom: 2rem; }
+            .exp-item { border: none; border-bottom: 1px solid #eee; break-inside: avoid; }
+            .highlight-card { border: 1px solid #eee; }
+        }
+
+        @media (max-width: 640px) {
+            .hero { flex-direction: column; text-align: center; }
+            .skill-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">徐悦莘 · CV</div>
+    <div class="nav-links">
+        <a onclick="scrollToSection('highlights')">亮点</a>
+        <a onclick="scrollToSection('experience')">经历</a>
+        <a onclick="scrollToSection('skills')">技能</a>
+        <a onclick="scrollToSection('edu')">教育</a>
+    </div>
+    <div class="nav-actions">
+        <button class="btn-icon" onclick="toggleTheme()" title="切换主题">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+        <button class="btn-icon" onclick="window.print()" title="打印简历">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-avatar">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Xu" alt="Avatar">
+        </div>
+        <div class="hero-info">
+            <h1 id="user-name"></h1>
+            <p class="hero-tagline">湖南第一师范学院 · 教育学(润之英才班) | 高级人工智能训练师</p>
+            <div class="badge-group" id="hero-badges"></div>
+            <div style="margin-top: 1.5rem;">
+                <button class="btn-icon" style="width: auto; padding: 8px 16px; font-weight: 600;" id="copy-email">
+                    复制邮箱: <span id="email-text"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights" class="highlights"></section>
+
+    <!-- Experience Tabs -->
+    <section id="experience" style="margin-bottom: 3rem;">
+        <div class="section-header"><h2>实践经历</h2></div>
+        <div class="tabs-header" id="exp-tabs">
+            <button class="tab-btn active" onclick="switchTab('exp', 0)">校内实践</button>
+            <button class="tab-btn" onclick="switchTab('exp', 1)">实习/项目</button>
+            <button class="tab-btn" onclick="switchTab('exp', 2)">校园大使</button>
+        </div>
+        <div id="exp-content"></div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" style="margin-bottom: 3rem;">
+        <div class="section-header"><h2>技能矩阵</h2></div>
+        <div class="skill-grid" id="skill-container"></div>
+    </section>
+
+    <!-- Education & Certs -->
+    <section id="edu">
+        <div class="section-header"><h2>教育背景与荣誉</h2></div>
+        <div id="edu-content"></div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 徐悦莘. Built with pure JS/CSS. 最后更新: 2026-03-24</p>
+</footer>
+
+<button class="back-to-top" id="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+<script>
+    const resume = {
+        name: "徐悦莘",
+        contact: {
+            phone: "13507484116",
+            email: "1752906115@qq.com"
+        },
+        badges: ["INFJ", "AI+教育探索者", "自媒体博主", "国家级绘画证书"],
+        highlights: [
+            { label: "媒体浏览量", val: "10,000+" },
+            { label: "AI论文整理", val: "100+篇" },
+            { label: "辅导学生数", val: "50+人" },
+            { label: "绘画获奖", val: "10+场" }
+        ],
+        experiences: {
+            campus: [
+                {
+                    role: "校团委干事",
+                    time: "2025.9 - 至今",
+                    desc: [
+                        "<b>活动策划：</b>累计组织3场校级活动，负责从彩排、场地到后期推送的全流程，实现执行0失误。",
+                        "<b>创新宣传：</b>为“双百行”和“三下乡”撰写新闻稿，采用用户视角故事化表达，浏览量翻倍至10000+。",
+                        "<b>视觉设计：</b>主导制作大会PPT，以精简清晰的风格获得校领导一致好评。"
+                    ]
+                },
+                {
+                    role: "教授科研小组核心成员",
+                    time: "2025.9 - 至今",
+                    desc: [
+                        "<b>学术辅助：</b>参与20场湖师大博导论文研讨，运用AI工具协助检索、提取100+篇论文摘要。",
+                        "<b>AI赋能分享：</b>主理“AI如何赋能教育”专题分享，自主策划并带动教育学专业同学掌握AI工具。"
+                    ]
+                }
+            ],
+            intern: [
+                {
+                    role: "杭州风浪文化 · 剪辑师",
+                    time: "2025.10 - 至今",
+                    desc: [
+                        "负责“来自2077年的浩源”视频号剪辑，深度参与封面设计、开场特效及音效字体包装。"
+                    ]
+                },
+                {
+                    role: "自媒体博主 · “学习进行时”",
+                    time: "2026.1 - 至今",
+                    desc: [
+                        "全流程运营私立高中口播账号，独立完成选题、脚本、录制与剪辑。",
+                        "累计浏览量10000+，通过私域深度解答50+名高中生学业及择校难题。"
+                    ]
+                }
+            ],
+            ambassador: [
+                {
+                    role: "新东方 (New Oriental) · 校园大使",
+                    time: "2026.3 - 至今",
+                    desc: [
+                        "<b>品牌沉淀：</b>作为新东方6年老学员（初高中），以真实经历背书，提升品牌在校内的可信度与亲和力。",
+                        "<b>市场推广：</b>负责新东方课程的校内推广与社群维护，精准转化教育学及跨专业考研/留学需求。",
+                        "<b>活动执行：</b>策划并执行校园讲座及线下展位活动，收集并分析潜在用户反馈。"
+                    ]
+                }
+            ]
+        },
+        skills: [
+            { name: "AI工具 (Gemini/Coze/Xmind)", level: 95 },
+            { name: "视频剪辑 (剪映/PR)", level: 85 },
+            { name: "PPT设计与审美", level: 90 },
+            { name: "内容创作/脚本撰写", level: 88 }
+        ],
+        education: [
+            {
+                school: "湖南第一师范学院",
+                major: "教育学 · 润之英才班",
+                time: "本科在读",
+                details: "主修：发展与教育心理学、教育学原理、逻辑学等"
+            }
+        ],
+        certs: [
+            "达摩院 (DAMO) 高级/初级人工智能训练师认证",
+            "国家级绘画考级证书 (三项)",
+            "省级以上绘画比赛获奖 (10+)"
+        ]
+    };
+
+    // Render Logic
+    function init() {
+        document.getElementById('user-name').innerText = resume.name;
+        document.getElementById('email-text').innerText = resume.contact.email;
+
+        // Badges
+        const badgeContainer = document.getElementById('hero-badges');
+        resume.badges.forEach(b => {
+            const span = document.createElement('span');
+            span.className = 'badge';
+            span.innerText = b;
+            badgeContainer.appendChild(span);
+        });
+
+        // Highlights
+        const highContainer = document.getElementById('highlights');
+        resume.highlights.forEach(h => {
+            highContainer.innerHTML += `
+                <div class="highlight-card">
+                    <span class="highlight-val">${h.val}</span>
+                    <span class="highlight-label">${h.label}</span>
+                </div>
+            `;
+        });
+
+        // Initial Tab Load
+        switchTab('exp', 0);
+
+        // Skills
+        const skillContainer = document.getElementById('skill-container');
+        resume.skills.forEach(s => {
+            skillContainer.innerHTML += `
+                <div class="skill-group">
+                    <div class="skill-info"><span>${s.name}</span><span>${s.level}%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${s.level}%"></div></div>
+                </div>
+            `;
+        });
+
+        // Edu
+        const eduContainer = document.getElementById('edu-content');
+        resume.education.forEach(e => {
+            eduContainer.innerHTML += `
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div class="exp-title">${e.school}</div>
+                        <div class="exp-meta">${e.time}</div>
+                    </div>
+                    <p><b>${e.major}</b></p>
+                    <p style="font-size: 0.9rem; color: var(--text-sub);">${e.details}</p>
+                </div>
+            `;
+        });
+        
+        const certList = document.createElement('ul');
+        certList.className = 'exp-bullets';
+        certList.style.marginTop = '1rem';
+        resume.certs.forEach(c => certList.innerHTML += `<li>${c}</li>`);
+        eduContainer.appendChild(certList);
+    }
+
+    function switchTab(type, index) {
+        const content = document.getElementById('exp-content');
+        const btns = document.querySelectorAll('#exp-tabs .tab-btn');
+        btns.forEach((b, i) => b.classList.toggle('active', i === index));
+
+        const dataKey = index === 0 ? 'campus' : (index === 1 ? 'intern' : 'ambassador');
+        const items = resume.experiences[dataKey];
+
+        content.innerHTML = items.map(item => `
+            <div class="tab-pane active">
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div class="exp-title">${item.role}</div>
+                        <div class="exp-meta">${item.time}</div>
+                    </div>
+                    <ul class="exp-bullets">
+                        ${item.desc.map(d => `<li>${d}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Interactions
+    function toggleTheme() {
+        const body = document.documentElement;
+        const current = body.getAttribute('data-theme');
+        body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onscroll = function() {
+        const btn = document.getElementById('btn-top');
+        btn.style.opacity = window.scrollY > 300 ? "1" : "0";
+    };
+
+    document.getElementById('copy-email').onclick = function() {
+        navigator.clipboard.writeText(resume.contact.email);
+        const originalText = this.innerHTML;
+        this.innerText = "✅ 已复制！";
+        setTimeout(() => this.innerHTML = originalText, 2000);
+    };
+
+    init();
+</script>
+</body>
+</html>
